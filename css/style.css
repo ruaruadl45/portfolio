@@ -636,21 +636,44 @@ body.modal-open { overflow: hidden; }
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-s);
-  margin-top: 20px;
-  padding-top: 12px;
-  border-top: 1px solid var(--color-line);
-  font-size: 0.85rem;
-  color: var(--color-sub);
+  gap: 10px 12px;
+  margin-top: 24px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-accent-soft);
+  border-radius: var(--radius);
+  background-color: var(--color-bg);
+  font-size: 0.92rem;
+  color: var(--color-text);
+}
+
+.modal-note-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 220px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.modal-note-yarn {
+  flex: 0 0 auto;
+  color: var(--color-yarn);
 }
 
 .modal-contact {
-  color: var(--color-accent);
-  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 0.88rem;
+  font-weight: 600;
   white-space: nowrap;
+  transition: opacity 0.2s;
 }
 
-.modal-contact:hover { text-decoration: underline; }
+.modal-contact:hover { opacity: 0.88; }
 
 /* ========== 7. Contact 폼 ========== */
 .contact-form {
@@ -684,12 +707,13 @@ textarea { resize: vertical; }
 .form-status.success { color: var(--color-success); }
 .form-status.fail { color: var(--color-error); }
 
-/* 뜨개 그림: 모바일은 오른쪽 위에 띄우고, 카펫 바닥이 '이름' 밑줄에 앉게 한다 */
+/* 뜨개 그림: 모바일은 오른쪽 위에 띄우고, 카펫 바닥이 '이름' 밑줄 위에 살짝 뜨게 한다 */
 .contact-head {
-  --art-width: clamp(148px, 43vw, 178px);
+  --art-width: clamp(132px, 38vw, 162px);
+  --art-gap: 12px;
   position: relative;
-  /* 밑줄 높이 = 그림 높이(720/713)가 되도록 제목 영역 높이를 정한다. 59px ≈ '이름' 라벨 + 입력칸 */
-  height: max(6rem, calc(var(--art-width) * 1.01 - 59px));
+  /* 밑줄 높이 = 그림 높이(720/713) + 간격이 되도록 제목 영역 높이를 정한다. 59px ≈ '이름' 라벨 + 입력칸 */
+  height: max(6rem, calc(var(--art-width) * 1.01 - 59px + var(--art-gap)));
 }
 
 .contact-head .section-header { margin-bottom: 0; }
@@ -704,7 +728,7 @@ textarea { resize: vertical; }
 }
 
 /* 글자만 그림을 피하고 밑줄은 끝까지 */
-#name { padding: 2px clamp(148px, 43vw, 178px) 2px 0; }
+#name { padding: 2px calc(clamp(132px, 38vw, 162px) + 8px) 2px 0; }
 
 /* ========== 8. Footer & 맨 위로 버튼 ========== */
 .footer {
