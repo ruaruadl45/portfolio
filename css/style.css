@@ -286,7 +286,7 @@ h2 {
 .about-copy { align-self: stretch; }
 
 .profile { width: min(280px, 100%); aspect-ratio: 1; box-shadow: var(--shadow); }
-.profile img { width: 100%; filter: brightness(1.08) contrast(1.04); } /* 눈 모양이 잘 보이게 */
+.profile img { width: 100%; }
 
 .skill-list {
   display: grid;
