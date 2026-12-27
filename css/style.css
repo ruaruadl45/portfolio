@@ -198,9 +198,23 @@ h2 {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  gap: var(--space-l);
+  padding-block: calc(var(--header-height) + var(--space-l)) var(--space-xl);
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
   align-items: flex-start;
   gap: var(--space-m);
-  padding-block: calc(var(--header-height) + var(--space-l)) var(--space-xl);
+}
+
+/* 모바일: 캐릭터를 글 위에 작게 */
+.hero-visual {
+  order: -1;
+  align-self: center;
+  width: min(220px, 60%);
+  aspect-ratio: 1;
 }
 
 .hero-title {
@@ -242,16 +256,10 @@ h2 {
 .btn-ghost { background-color: transparent; color: var(--color-text); }
 
 /* ========== 5. About & Skills ========== */
-.about-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-l);
-}
-
-.about-text { align-self: flex-start; font-size: 1.15rem; }
+.about-text { font-size: 1.15rem; }
 
 /* 이미지의 크림색 배경이 다크 모드에서 튀지 않게 둥근 액자에 넣는다 */
+.hero-visual,
 .profile,
 .status-image {
   overflow: hidden;
@@ -260,22 +268,48 @@ h2 {
   border: 6px solid var(--color-accent-soft);
 }
 
+.hero-visual {
+  border-radius: 22%; /* 원형이면 밧줄 양끝이 잘린다 */
+  box-shadow: var(--shadow);
+}
+
+.hero-visual img { width: 100%; }
+
+.about {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-l);
+}
+
+.about-copy { align-self: stretch; }
+
 .profile { width: min(280px, 100%); aspect-ratio: 1; box-shadow: var(--shadow); }
 .profile img { width: 100%; }
 
 .skill-list {
   display: grid;
   grid-template-columns: 1fr;
-  column-gap: var(--space-xl);
+  gap: var(--space-m);
 }
 
-.skill-list li {
-  padding: var(--space-m) 0;
-  border-bottom: 1px solid var(--color-line);
-  font-weight: 500;
+.skill-card {
+  padding: var(--space-l);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.skill-list li::before { content: '■ '; color: var(--color-accent); }
+.skill-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.skill-card h3 { font-size: 1.05rem; }
+.skill-card h3::before { content: '■ '; color: var(--color-accent); }
+.skill-card p { margin-top: var(--space-s); color: var(--color-sub); font-size: 0.95rem; }
 
 /* ========== 6. Projects (Grid) ========== */
 .filters {
@@ -459,13 +493,24 @@ textarea { resize: vertical; }
 
   .nav-menu a { padding: 0; font-size: 0.9rem; }
 
-  .about-content {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-end;
+  /* Hero: 왼쪽 글, 오른쪽 캐릭터 */
+  .hero {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: center;
+    align-items: center;
   }
 
-  .about-text { align-self: flex-end; }
+  .hero-title { font-size: min(9vw, 6.4rem); }
+  .hero-visual { order: 0; justify-self: end; width: min(100%, 440px); }
+
+  .about {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .about-copy { align-self: center; }
+
   .skill-list { grid-template-columns: 1fr 1fr; }
   .footer { flex-direction: row; justify-content: space-between; }
 }

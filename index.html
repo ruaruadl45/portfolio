@@ -33,29 +33,34 @@
 
   <main>
     <section id="hero" class="hero container">
-      <span class="section-number" aria-hidden="true">01</span>
-      <h1 class="hero-title">LAZY<br>UNTANGLER</h1>
-      <p class="hero-subtitle">
-        <span class="sr-only">엉킨 걸 푸는 게으른 벌꿀오소리</span>
-        <span class="typing" aria-hidden="true">엉킨 걸 푸는 게으른 벌꿀오소리</span>
-      </p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn">프로젝트 보기 →</a>
-        <a href="#contact" class="btn btn-ghost">말 걸기</a>
+      <div class="hero-copy">
+        <span class="section-number" aria-hidden="true">01</span>
+        <h1 class="hero-title">LAZY<br>UNTANGLER</h1>
+        <p class="hero-subtitle">
+          <span class="sr-only">엉킨 걸 푸는 게으른 벌꿀오소리</span>
+          <span class="typing" aria-hidden="true">엉킨 걸 푸는 게으른 벌꿀오소리</span>
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn">프로젝트 보기 →</a>
+          <a href="#contact" class="btn btn-ghost">말 걸기</a>
+        </div>
       </div>
+      <figure class="hero-visual">
+        <img src="images/badger-rope.webp" width="800" height="800" alt="밧줄을 물고 놓지 않는 벌꿀오소리 캐릭터">
+      </figure>
     </section>
 
-    <section id="about" class="section container">
-      <header class="section-header reveal">
-        <span class="section-number" aria-hidden="true">02</span>
-        <h2>About</h2>
-      </header>
-      <div class="about-content reveal">
+    <section id="about" class="section about container">
+      <div class="about-copy reveal">
+        <header class="section-header">
+          <span class="section-number" aria-hidden="true">02</span>
+          <h2>About</h2>
+        </header>
         <p class="about-text">하품은 하지만 물면 안 놓습니다.<br>엉킨 건 제가 풀게요.<br>조금 천천히요.</p>
-        <figure class="profile">
-          <img src="images/badger-sleepy.webp" width="800" height="800" alt="반쯤 감긴 눈으로 앉아 하품하는 벌꿀오소리 캐릭터">
-        </figure>
       </div>
+      <figure class="profile reveal">
+        <img src="images/badger-sleepy.webp" width="800" height="800" alt="반쯤 감긴 눈으로 앉아 하품하는 벌꿀오소리 캐릭터">
+      </figure>
     </section>
 
     <section id="skills" class="section container">
@@ -64,10 +69,22 @@
         <h2>Skills</h2>
       </header>
       <ul class="skill-list reveal">
-        <li>HTML · CSS · JavaScript</li>
-        <li>Git · GitHub</li>
-        <li>AI 도구 활용</li>
-        <li>시각화 · 뜨개</li>
+        <li class="skill-card">
+          <h3>HTML · CSS · JavaScript</h3>
+          <p>라이브러리 없이 이 페이지를 직접 짓는 재료예요.</p>
+        </li>
+        <li class="skill-card">
+          <h3>Git · GitHub</h3>
+          <p>엉켜도 되돌릴 수 있게 기록하고 나눠요.</p>
+        </li>
+        <li class="skill-card">
+          <h3>AI 도구 활용</h3>
+          <p>막힌 매듭은 AI와 함께 들여다봐요.</p>
+        </li>
+        <li class="skill-card">
+          <h3>시각화 · 뜨개</h3>
+          <p>복잡한 건 그림으로, 실은 한 코씩 풀어요.</p>
+        </li>
       </ul>
     </section>
 
