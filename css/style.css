@@ -142,7 +142,7 @@ h2 {
 
 .logo {
   font-family: var(--font-title);
-  font-size: 1.3rem;
+  font-size: clamp(1.35rem, 6.5vw, 1.55rem); /* 320px에서도 버튼과 붙지 않게 */
   font-weight: 600;
   white-space: nowrap;
 }
@@ -150,10 +150,10 @@ h2 {
 .nav-buttons { display: flex; align-items: center; gap: var(--space-s); }
 
 .theme-toggle {
-  padding: 2px 12px;
+  padding: 4px 14px;
   border: 1px solid var(--color-line);
   border-radius: 20px;
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   white-space: nowrap;
   transition: border-color 0.2s, background-color 0.2s;
 }
@@ -484,7 +484,7 @@ textarea { resize: vertical; }
     display: flex;
     position: static;
     flex-direction: row;
-    gap: var(--space-l);
+    gap: var(--space-m);
     width: auto;
     margin-left: auto;
     margin-right: var(--space-l);
@@ -492,7 +492,7 @@ textarea { resize: vertical; }
     box-shadow: none;
   }
 
-  .nav-menu a { padding: 0; font-size: 0.9rem; }
+  .nav-menu a { padding: 8px 4px; font-size: 1.05rem; }
 
   /* Hero: 왼쪽 글, 오른쪽 캐릭터 */
   .hero {
@@ -502,7 +502,7 @@ textarea { resize: vertical; }
     align-items: center;
   }
 
-  .hero-title { font-size: min(9vw, 6.4rem); }
+  .hero-title { font-size: min(7vw, 4.6rem); }
   .hero-visual { order: 0; justify-self: end; width: min(100%, 440px); }
 
   .about {
