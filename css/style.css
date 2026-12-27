@@ -12,6 +12,7 @@
   --color-error: #b3261e;
   --color-success: #2b6b3f;
   --color-image-bg: #fcf5ea;
+  --color-yarn: #7C64AD; /* 로고 실타래 */
 
   --font-title: 'Cormorant Garamond', 'Noto Sans KR', serif;
   --font-body: 'Noto Sans KR', sans-serif;
@@ -40,6 +41,7 @@
   --color-header: rgba(15, 26, 54, 0.95);
   --color-error: #ffb0a8;
   --color-success: #9fe0b2;
+  --color-yarn: #B99BE0;
   --shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
   --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.6);
 }
@@ -146,6 +148,9 @@ h2 {
   font-weight: 600;
   white-space: nowrap;
 }
+
+.logo { display: inline-flex; align-items: center; }
+.logo-yarn { flex-shrink: 0; margin-left: 5px; margin-right: 0; color: var(--color-yarn); }
 
 .nav-buttons { display: flex; align-items: center; gap: var(--space-s); }
 
