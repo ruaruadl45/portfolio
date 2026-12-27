@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="엉킨 걸 푸는 게으른 벌꿀오소리, lazy untangler의 포트폴리오">
+  <title>lazy untangler | 포트폴리오</title>
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <nav class="nav container" aria-label="주 메뉴">
+      <a href="#hero" class="logo">lazy untangler</a>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#about">소개</a></li>
+        <li><a href="#skills">기술</a></li>
+        <li><a href="#projects">프로젝트</a></li>
+        <li><a href="#contact">연락하기</a></li>
+      </ul>
+      <div class="nav-buttons">
+        <button type="button" class="theme-toggle">다크 모드</button>
+        <button type="button" class="hamburger" aria-label="메뉴 열기" aria-controls="nav-menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero" class="hero container">
+      <span class="section-number" aria-hidden="true">01</span>
+      <h1 class="hero-title">LAZY<br>UNTANGLER</h1>
+      <p class="hero-subtitle">
+        <span class="sr-only">엉킨 걸 푸는 게으른 벌꿀오소리</span>
+        <span class="typing" aria-hidden="true">엉킨 걸 푸는 게으른 벌꿀오소리</span>
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn">프로젝트 보기 →</a>
+        <a href="#contact" class="btn btn-ghost">말 걸기</a>
+      </div>
+    </section>
+
+    <section id="about" class="section container">
+      <header class="section-header reveal">
+        <span class="section-number" aria-hidden="true">02</span>
+        <h2>About</h2>
+      </header>
+      <div class="about-content reveal">
+        <p class="about-text">하품은 하지만 물면 안 놓습니다.<br>엉킨 건 제가 풀게요.<br>조금 천천히요.</p>
+        <figure class="profile">
+          <img src="images/badger-sleepy.webp" width="800" height="800" alt="반쯤 감긴 눈으로 앉아 하품하는 벌꿀오소리 캐릭터">
+        </figure>
+      </div>
+    </section>
+
+    <section id="skills" class="section container">
+      <header class="section-header reveal">
+        <span class="section-number" aria-hidden="true">03</span>
+        <h2>Skills</h2>
+      </header>
+      <ul class="skill-list reveal">
+        <li>HTML · CSS · JavaScript</li>
+        <li>Git · GitHub</li>
+        <li>AI 도구 활용</li>
+        <li>시각화 · 뜨개</li>
+      </ul>
+    </section>
+
+    <section id="projects" class="section container">
+      <header class="section-header reveal">
+        <span class="section-number" aria-hidden="true">04</span>
+        <h2>Projects</h2>
+      </header>
+      <div class="filters" role="group" aria-label="언어별 필터"></div>
+      <div class="project-list" aria-live="polite"></div>
+    </section>
+
+    <section id="contact" class="section container">
+      <header class="section-header reveal">
+        <span class="section-number" aria-hidden="true">05</span>
+        <h2>Contact</h2>
+      </header>
+      <form class="contact-form reveal" novalidate>
+        <div class="form-group">
+          <label for="name">이름</label>
+          <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error">
+          <p class="error-message" id="name-error"></p>
+        </div>
+        <div class="form-group">
+          <label for="email">이메일</label>
+          <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error">
+          <p class="error-message" id="email-error"></p>
+        </div>
+        <div class="form-group">
+          <label for="message">메시지</label>
+          <textarea id="message" name="message" rows="5" aria-describedby="message-error"></textarea>
+          <p class="error-message" id="message-error"></p>
+        </div>
+        <button type="submit" class="btn">보내기 →</button>
+        <p class="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>&copy; 2026 lazy untangler. All rights reserved.</p>
+    <ul class="social-links">
+      <li><a href="https://github.com/ruaruadl45" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    </ul>
+  </footer>
+
+  <button type="button" class="scroll-top" aria-label="맨 위로 가기">↑</button>
+</body>
+</html>
