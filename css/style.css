@@ -450,17 +450,27 @@ textarea { resize: vertical; }
 .form-status.success { color: var(--color-success); }
 .form-status.fail { color: var(--color-error); }
 
-/* 뜨개 그림: 테두리 없이 배경처럼. 모바일은 제목과 한 줄, 폼은 그 아래 전체 너비 */
+/* 뜨개 그림: 모바일은 오른쪽 위에 띄우고, 카펫 바닥이 '이름' 밑줄에 앉게 한다 */
 .contact-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 12px;
-  margin-bottom: var(--space-l);
+  --art-width: clamp(148px, 43vw, 178px);
+  position: relative;
+  /* 밑줄 높이 = 그림 높이(720/713)가 되도록 제목 영역 높이를 정한다. 59px ≈ '이름' 라벨 + 입력칸 */
+  height: max(6rem, calc(var(--art-width) * 1.01 - 59px));
 }
 
 .contact-head .section-header { margin-bottom: 0; }
-.contact-art { width: clamp(88px, 28vw, 120px); height: auto; flex-shrink: 0; }
+
+.contact-art {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--art-width);
+  height: auto;
+  pointer-events: none; /* 그림이 덮어도 입력칸이 눌리게 */
+}
+
+/* 글자만 그림을 피하고 밑줄은 끝까지 */
+#name { padding: 2px clamp(148px, 43vw, 178px) 2px 0; }
 
 /* ========== 8. Footer & 맨 위로 버튼 ========== */
 .footer {
@@ -544,8 +554,10 @@ textarea { resize: vertical; }
 
   .skill-list { grid-template-columns: 1fr 1fr; }
   #contact { position: relative; }
+  .contact-head { position: static; height: auto; margin-bottom: var(--space-l); }
+  #name { padding: 10px 0; }
   .contact-form { max-width: min(600px, 58%); }
-  .contact-art { position: absolute; right: var(--space-m); bottom: var(--space-xl); width: min(36vw, 380px); }
+  .contact-art { top: auto; right: var(--space-m); bottom: var(--space-xl); width: min(36vw, 380px); pointer-events: auto; }
   .footer { flex-direction: row; justify-content: space-between; }
 }
 
