@@ -159,7 +159,7 @@ h2 {
   margin-left: 1px;
   margin-right: 0;
   color: var(--color-yarn);
-  transform: translateY(1px); /* SVG 아래 여백(원 밑 2.4/22)만큼 내린다 */
+  transform: translateY(3px); /* 원이 글자 바닥선보다 2px 아래로 걸치게 */
 }
 
 .nav-buttons { display: flex; align-items: center; gap: var(--space-s); }
