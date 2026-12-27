@@ -1,6 +1,6 @@
 // ========== 0. 설정값과 요소 ==========
 const GITHUB_USER = 'ruaruadl45';
-const FORMSPREE_ENDPOINT = ''; // 예: 'https://formspree.io/f/abcdwxyz' (비어 있으면 데모 모드)
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/myejlayy'; // 비우면 데모 모드
 const SCROLL_TOP_POINT = 300; // 맨 위로 버튼이 나타나는 스크롤 위치(px)
 const NAV_CHANGE_POINT = 60; // 헤더 배경이 바뀌는 스크롤 위치(px)
 const REVEAL_THRESHOLD = 0.2; // 요소가 20% 보이면 나타난다

@@ -257,6 +257,7 @@ h2 {
 
 /* ========== 5. About & Skills ========== */
 .about-text { font-size: 1.15rem; }
+.about-sub { margin-top: var(--space-s); font-size: 0.9rem; color: var(--color-sub); }
 
 /* 이미지의 크림색 배경이 다크 모드에서 튀지 않게 둥근 액자에 넣는다 */
 .hero-visual,
@@ -510,6 +511,7 @@ textarea { resize: vertical; }
   }
 
   .about-copy { align-self: center; }
+  .profile { flex-shrink: 0; } /* 긴 보조 문구가 캐릭터를 찌그러뜨리지 않게 */
 
   .skill-list { grid-template-columns: 1fr 1fr; }
   .footer { flex-direction: row; justify-content: space-between; }

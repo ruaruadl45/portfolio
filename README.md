@@ -18,7 +18,7 @@ https://ruaruadl45.github.io/portfolio/
 - GitHub API 저장소 카드: 로딩 · 성공 · 에러(다시 시도) · 빈 상태
 - 언어별 프로젝트 필터, 타이핑 효과
 - 문의 폼 유효성 검사와 Formspree 전송
-  - `js/main.js`의 `FORMSPREE_ENDPOINT`가 비어 있으면 데모 모드이며 메일을 보내지 않습니다.
+  - 전송 주소는 `js/main.js`의 `FORMSPREE_ENDPOINT`이며, 비우면 메일을 보내지 않는 데모 모드가 됩니다.
 
 ## 사용 기술
 
