@@ -149,8 +149,18 @@ h2 {
   white-space: nowrap;
 }
 
-.logo { display: inline-flex; align-items: center; }
-.logo-yarn { flex-shrink: 0; margin-left: 5px; margin-right: 0; color: var(--color-yarn); }
+.logo { display: inline-flex; align-items: baseline; }
+
+/* 마침표처럼: 실타래 원의 아랫선을 글자 베이스라인에 맞춘다 */
+.logo-yarn {
+  flex-shrink: 0;
+  width: auto;
+  height: 13px;
+  margin-left: 5px;
+  margin-right: 0;
+  color: var(--color-yarn);
+  transform: translateY(1.4px); /* SVG 아래 여백(원 밑 2.4/22)만큼 내린다 */
+}
 
 .nav-buttons { display: flex; align-items: center; gap: var(--space-s); }
 
@@ -495,7 +505,7 @@ textarea { resize: vertical; }
     display: flex;
     position: static;
     flex-direction: row;
-    gap: var(--space-m);
+    gap: 24px;
     width: auto;
     margin-left: auto;
     margin-right: var(--space-l);
@@ -503,7 +513,7 @@ textarea { resize: vertical; }
     box-shadow: none;
   }
 
-  .nav-menu a { padding: 8px 4px; font-size: 1.05rem; }
+  .nav-menu a { padding: 8px 4px; font-size: 1.125rem; }
 
   /* Hero: 왼쪽 글, 오른쪽 캐릭터 */
   .hero {
