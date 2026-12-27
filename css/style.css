@@ -433,6 +433,9 @@ textarea { resize: vertical; }
 .form-status.success { color: var(--color-success); }
 .form-status.fail { color: var(--color-error); }
 
+/* 뜨개 그림: 테두리 없이 배경처럼. 모바일은 폼 아래 오른쪽 */
+.contact-art { width: min(240px, 65%); margin-left: auto; }
+
 /* ========== 8. Footer & 맨 위로 버튼 ========== */
 .footer {
   display: flex;
@@ -514,6 +517,9 @@ textarea { resize: vertical; }
   .profile { flex-shrink: 0; } /* 긴 보조 문구가 캐릭터를 찌그러뜨리지 않게 */
 
   .skill-list { grid-template-columns: 1fr 1fr; }
+  #contact { position: relative; }
+  .contact-form { max-width: min(600px, 58%); }
+  .contact-art { position: absolute; right: var(--space-m); bottom: var(--space-xl); width: min(36vw, 380px); }
   .footer { flex-direction: row; justify-content: space-between; }
 }
 

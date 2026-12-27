@@ -15,7 +15,7 @@ https://ruaruadl45.github.io/portfolio/
 | 02 About | 소개문 3줄과 보조 문구, 하품하는 벌꿀오소리 |
 | 03 Skills | HTML · CSS · JavaScript / Git · GitHub / AI 도구 활용 / 시각화 · 구체화 |
 | 04 Projects | GitHub 공개 저장소 카드와 언어별 필터 |
-| 05 Contact | 이름 · 이메일 · 메시지 문의 폼 |
+| 05 Contact | 이름 · 이메일 · 메시지 문의 폼, 뜨개질하는 벌꿀오소리 (768px 이상은 폼 오른쪽, 모바일은 아래) |
 
 ## 주요 기능
 
