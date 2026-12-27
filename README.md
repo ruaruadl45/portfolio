@@ -11,7 +11,7 @@ https://ruaruadl45.github.io/portfolio/
 
 | 섹션 | 내용 |
 |---|---|
-| 01 Hero | 큰 제목 `LAZY UNTANGLER`, 타이핑되는 부제, "프로젝트 보기" · "말 걸기" 버튼, 뒤돌아보는 벌꿀오소리 |
+| 01 Hero | 큰 제목 `LAZY UNTANGLER`, 타이핑되는 부제, "프로젝트 보기" · "말 걸기" 버튼, 카펫에 앉아 코딩하다 뒤돌아보는 벌꿀오소리 |
 | 02 About | 소개문 "하품은 하지만 물면 안 놓습니다. / 엉킨 실타래는 제가 풀게요! / 제 속도대로, 차분히요 :)"와 보조 문구, 하품하는 벌꿀오소리 |
 | 03 Skills | HTML · CSS · JavaScript / Git · GitHub / AI 도구 활용 / 시각화 · 구체화 |
 | 04 Projects | GitHub 공개 저장소 카드와 언어별 필터 |
