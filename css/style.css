@@ -269,7 +269,7 @@ h2 {
 }
 
 .hero-visual {
-  border-radius: 22%; /* 원형이면 밧줄 양끝이 잘린다 */
+  border-radius: 22%; /* 원형 프로필과 구분되는 둥근 사각형 */
   box-shadow: var(--shadow);
 }
 
