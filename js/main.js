@@ -45,7 +45,9 @@ const setState = (key, value) => {
 // ========== 2. 화면 그리기(render) ==========
 const renderTheme = () => {
   root.dataset.theme = state.theme;
-  themeToggle.textContent = state.theme === 'dark' ? '라이트 모드' : '다크 모드';
+  const label = state.theme === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환';
+  themeToggle.setAttribute('aria-label', label);
+  themeToggle.title = label; // 아이콘 버튼이라 마우스를 올리면 설명이 보이게
 };
 
 const renderMenu = () => {

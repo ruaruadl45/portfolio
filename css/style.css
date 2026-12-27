@@ -149,19 +149,29 @@ h2 {
 
 .nav-buttons { display: flex; align-items: center; gap: var(--space-s); }
 
+/* 아이콘 버튼: 보이는 원은 36px, 누르는 영역은 44px */
 .theme-toggle {
-  padding: 4px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 36px;
+  height: 36px;
   border: 1px solid var(--color-line);
-  border-radius: 20px;
-  font-size: 0.9rem;
-  white-space: nowrap;
-  transition: border-color 0.2s, background-color 0.2s;
+  border-radius: 50%;
+  background: transparent;
+  transition: background-color 0.2s;
 }
 
-.theme-toggle:hover {
-  border-color: var(--color-accent);
-  background-color: var(--color-surface);
-}
+/* 보이지 않는 터치 영역: 테두리 안쪽(34px)에서 사방 5px 확장 */
+.theme-toggle::after { content: ''; position: absolute; inset: -5px; }
+
+.theme-toggle:hover { background: color-mix(in srgb, var(--color-text) 6%, transparent); }
+
+/* 라이트 모드에선 달, 다크 모드에선 해 */
+.icon-sun,
+[data-theme="dark"] .icon-moon { display: none; }
+[data-theme="dark"] .icon-sun { display: block; }
 
 /* 모바일: 메뉴는 숨기고 햄버거 버튼을 보여 준다 */
 .nav-menu {
