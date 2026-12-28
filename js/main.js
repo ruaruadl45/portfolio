@@ -279,7 +279,7 @@ const PROJECTS = [
   {
     id: 'storage-app',
     title: '생활공작소',
-    summary: '온라인 쇼핑몰·소규모 사업자의 창고 재고를 위치별로 관리하는 웹앱',
+    summary: '온라인 쇼핑몰·소규모 사업자의 상품 재고를 위치별로 관리하는 웹앱',
     tags: ['웹앱', 'Supabase'],
     thumbnail: {
       src: 'images/storage-app-1.webp',
