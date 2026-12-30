@@ -1,4 +1,5 @@
 // ========== 0. 설정값과 요소 ==========
+const GITHUB_USER = 'ruaruadl45';
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/myejlayy'; // 비우면 데모 모드
 const SCROLL_TOP_POINT = 300; // 맨 위로 버튼이 나타나는 스크롤 위치(px)
 const NAV_CHANGE_POINT = 60; // 헤더 배경이 바뀌는 스크롤 위치(px)
@@ -17,6 +18,8 @@ const themeToggle = document.querySelector('.theme-toggle');
 const scrollTopBtn = document.querySelector('.scroll-top');
 const typing = document.querySelector('.typing');
 const projectList = document.querySelector('.project-list');
+const filters = document.querySelector('.filters');
+const repoList = document.querySelector('.repo-list');
 const modalBackdrop = document.querySelector('.modal-backdrop');
 const modal = modalBackdrop.querySelector('.modal');
 const modalBody = modalBackdrop.querySelector('.modal-body');
@@ -27,15 +30,19 @@ const formStatus = form.querySelector('.form-status');
 
 const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+// '동작 줄이기'를 켠 사용자에게는 부드러운 스크롤 없이 바로 이동한다
+const getScrollBehavior = () => (reducedMotion.matches ? 'auto' : 'smooth');
 
 root.classList.add('js');
 
 // ========== 1. 상태(state) ==========
-// 화면을 바꾸는 값은 모두 여기에 모은다. 바꿀 때는 setState를 쓴다.
+// 페이지의 주요 화면 상태를 여기에 모은다. 바꿀 때는 setState를 쓴다.
+// 상세 팝업에서만 쓰는 값(modalState, swipe)은 팝업 코드에 따로 둔다.
 const state = {
   theme: localStorage.getItem('theme') || (systemDark.matches ? 'dark' : 'light'),
   menuOpen: false,
   scroll: { pastNav: false, pastTop: false },
+  repos: { status: 'loading', items: [], filter: '전체', errorCode: null },
   form: { errors: { name: '', email: '', message: '' }, status: 'idle', sender: '' },
 };
 
@@ -74,6 +81,82 @@ const escapeHtml = (text) =>
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;');
 
+const getLanguage = ({ language }) => language ?? '기타';
+
+// 저장소 객체 하나 → 카드 HTML
+const createRepoCard = (repo) => {
+  const { name, description, html_url: url, stargazers_count: stars, pushed_at: pushedAt } = repo;
+  const [date] = pushedAt.split('T');
+
+  return `
+    <article class="card reveal">
+      <h4>${escapeHtml(name)}</h4>
+      <p class="card-desc">${escapeHtml(description ?? '아직 설명이 없어요.')}</p>
+      <p class="card-meta">
+        <span>● ${escapeHtml(getLanguage(repo))}</span>
+        <span>★ ${stars}</span>
+        <span>${date}</span>
+      </p>
+      <a class="card-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">GitHub에서 보기 →</a>
+    </article>`;
+};
+
+const createStatus = (image, alt, content) => `
+  <div class="status">
+    <img class="status-image" src="images/${image}" width="160" height="160" alt="${alt}">
+    ${content}
+  </div>`;
+
+const renderFilters = () => {
+  const { status, items, filter } = state.repos;
+
+  if (status !== 'success') {
+    filters.innerHTML = '';
+    return;
+  }
+
+  const languages = ['전체', ...new Set(items.map(getLanguage))];
+  filters.innerHTML = languages
+    .map((language) => `
+      <button type="button" class="filter-btn ${language === filter ? 'selected' : ''}"
+        data-language="${escapeHtml(language)}" aria-pressed="${language === filter}">
+        ${escapeHtml(language)}
+      </button>`)
+    .join('');
+};
+
+const renderRepos = () => {
+  const { status, items, filter, errorCode } = state.repos;
+  renderFilters();
+
+  if (status === 'loading') {
+    repoList.innerHTML = createStatus(
+      'badger-walk.webp',
+      '손을 흔들며 걸어오는 벌꿀오소리',
+      '<div class="spinner" aria-hidden="true"></div><p>로딩 중... 저장소를 가지러 가고 있어요.</p>',
+    );
+  } else if (status === 'error') {
+    const hint = errorCode === 403 ? '<p>요청 한도(시간당 60회)를 넘었을 수 있어요. 잠시 뒤에 다시 시도해 주세요.</p>' : '';
+    repoList.innerHTML = createStatus(
+      'badger-rope.webp',
+      '밧줄을 물고 버티는 벌꿀오소리',
+      `<p>프로젝트를 불러올 수 없습니다.</p>${hint}<button type="button" class="btn retry-btn">다시 시도</button>`,
+    );
+  } else if (status === 'empty') {
+    repoList.innerHTML = createStatus(
+      'badger-back.webp',
+      '시큰둥하게 뒤돌아보는 벌꿀오소리',
+      '<p>표시할 프로젝트가 없습니다.</p>',
+    );
+  } else {
+    repoList.innerHTML = items
+      .filter((repo) => filter === '전체' || getLanguage(repo) === filter)
+      .map(createRepoCard)
+      .join('');
+    repoList.querySelectorAll('.reveal').forEach((card) => observer.observe(card));
+  }
+};
+
 const renderForm = () => {
   const { errors, status, sender } = state.form;
 
@@ -107,6 +190,7 @@ const renderers = {
     renderScroll(); // 메뉴가 열리면 헤더 배경도 함께 켠다
   },
   scroll: renderScroll,
+  repos: renderRepos,
   form: renderForm,
 };
 
@@ -143,7 +227,7 @@ anchorLinks.forEach((link) => {
     event.preventDefault(); // 순간이동하는 기본 동작 막기
     const target = document.querySelector(link.getAttribute('href'));
     setState('menuOpen', false);
-    target.scrollIntoView({ behavior: 'smooth' });
+    target.scrollIntoView({ behavior: getScrollBehavior() });
   });
 });
 
@@ -161,7 +245,7 @@ const handleScroll = () => {
 window.addEventListener('scroll', handleScroll);
 
 scrollTopBtn.addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: getScrollBehavior() });
 });
 
 // ========== 7. 타이핑 효과 ==========
@@ -358,8 +442,9 @@ const PROJECTS = [
   },
 ];
 
-// 프로젝트 하나 → 카드 HTML (카드 전체가 눌리는 <button>)
+// 프로젝트 하나 → 카드 HTML (<article> 안에서 카드 전체가 눌리는 <button>)
 const createCard = (project, index) => `
+  <article class="project-item">
   <button type="button" class="card project-card reveal" data-index="${index}" aria-haspopup="dialog">
     <span class="card-thumb">
       <img src="${project.thumbnail.src}" alt="${escapeHtml(project.thumbnail.alt)}" loading="lazy">
@@ -368,7 +453,8 @@ const createCard = (project, index) => `
     <span class="card-desc">${escapeHtml(project.summary)}</span>
     <span class="card-tags">${project.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join('')}</span>
     <span class="card-link">자세히 보기 →</span>
-  </button>`;
+  </button>
+  </article>`;
 
 const renderProjects = () => {
   projectList.innerHTML = PROJECTS.map(createCard).join('');
@@ -539,7 +625,7 @@ modalBody.addEventListener('click', (event) => {
     closeModal();
     // 모달이 닫히며 스크롤 잠금이 풀린 뒤에 이동한다
     setTimeout(() => {
-      target.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+      target.scrollIntoView({ behavior: getScrollBehavior() });
     }, MODAL_MOTION_MS + 20);
   }
 });
@@ -602,8 +688,45 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-// ========== 10. 첫 실행 ==========
+// ========== 10. GitHub 저장소 불러오기 ==========
+const fetchRepos = async () => {
+  setState('repos', { status: 'loading', errorCode: null });
+
+  try {
+    const url = `https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=100`;
+    const response = await fetch(url);
+
+    // fetch는 403, 404를 실패로 치지 않으므로 직접 확인한다
+    if (!response.ok) {
+      setState('repos', { errorCode: response.status });
+      throw new Error(`요청 실패: ${response.status}`);
+    }
+
+    const data = await response.json();
+    const items = data.filter((repo) => !repo.fork); // 포크한 저장소 제외
+    setState('repos', { status: items.length === 0 ? 'empty' : 'success', items, filter: '전체' });
+  } catch (error) {
+    console.error(error);
+    setState('repos', { status: 'error' });
+  }
+};
+
+// 버튼은 나중에 생기므로 항상 있는 부모에 이벤트를 건다(이벤트 위임)
+repoList.addEventListener('click', ({ target }) => {
+  if (target.closest('.retry-btn')) fetchRepos();
+});
+
+filters.addEventListener('click', ({ target }) => {
+  const button = target.closest('.filter-btn');
+  if (!button) return;
+  const { language } = button.dataset;
+  setState('repos', { filter: language });
+  filters.querySelector('.selected').focus(); // 다시 그려도 키보드 위치 유지
+});
+
+// ========== 11. 첫 실행 ==========
 renderTheme();
 handleScroll();
 if (!reducedMotion.matches) typeText(typing.textContent);
 renderProjects();
+fetchRepos();
