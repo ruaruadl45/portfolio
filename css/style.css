@@ -891,12 +891,24 @@ textarea { resize: vertical; }
   .viewer-frame { height: clamp(300px, 54vh, 520px); }
   .modal-title { font-size: 1.6rem; }
 
-  #contact { position: relative; --contact-pad: var(--space-xl); }
-  .contact-head { position: static; height: auto; margin-bottom: var(--space-l); }
+  #contact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-xl);
+    align-items: start;
+  }
+  .contact-head { display: contents; }
+  .contact-head .section-header { grid-column: 1; grid-row: 1; margin-bottom: var(--space-l); }
   #name { padding: 10px 0; }
-  .contact-form { max-width: min(600px, 58%); }
-  /* 데스크톱도 모바일처럼 '05' 숫자 위 기준, 제목 오른쪽에 둔다 */
-  .contact-art { top: var(--contact-pad); right: 0; bottom: auto; width: clamp(220px, 26vw, 360px); pointer-events: auto; }
+  .contact-form { grid-column: 1; grid-row: 2; width: 100%; max-width: 600px; }
+  .contact-art {
+    position: static;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    width: clamp(220px, 26vw, 340px);
+    pointer-events: auto;
+  }
   .footer { flex-direction: row; justify-content: space-between; }
 }
 
@@ -904,7 +916,6 @@ textarea { resize: vertical; }
 @media (min-width: 1024px) {
   .container { padding-inline: var(--space-l); }
   .section { padding-block: 96px; }
-  #contact { --contact-pad: 96px; }
   .section-number { font-size: 6rem; }
   .hero-subtitle { font-size: 1.4rem; }
   .profile { width: 340px; }
