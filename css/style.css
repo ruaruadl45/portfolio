@@ -292,6 +292,11 @@ h2 {
   border: 6px solid var(--color-accent-soft);
 }
 
+[data-theme="dark"] .profile,
+[data-theme="dark"] .status-image {
+  border-color: #a893d8;
+}
+
 .hero-visual img { width: 100%; }
 
 .about {
@@ -765,10 +770,11 @@ textarea { resize: vertical; }
 /* 뜨개 그림: 모바일은 오른쪽 위에 띄우고, 카펫 바닥이 '이름' 밑줄 위에 살짝 뜨게 한다 */
 .contact-head {
   --art-width: clamp(132px, 38vw, 162px);
-  --art-gap: 12px;
+  --art-gap: 20px;
   position: relative;
   /* 밑줄 높이 = 그림 높이(720/713) + 간격이 되도록 제목 영역 높이를 정한다. 59px ≈ '이름' 라벨 + 입력칸 */
-  height: max(6rem, calc(var(--art-width) * 1.01 - 59px + var(--art-gap)));
+  height: max(7rem, calc(var(--art-width) * 1.01 - 59px + var(--art-gap)));
+  margin-bottom: var(--space-s);
 }
 
 .contact-head .section-header { margin-bottom: 0; }
